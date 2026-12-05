@@ -47,8 +47,11 @@ public class Loan {
             throw new IllegalArgumentException("Library item cannot be null");
         }
         this.item = item;
-        this.borrowDate = LocalDate.now();
+        if (dueDate == null) {
+            throw new IllegalArgumentException("Due date cannot be null");
+        }
         this.dueDate = dueDate;
+        this.borrowDate = dueDate.minusDays(member.getLoanDuration());
         this.returned = returned;
     }
 
